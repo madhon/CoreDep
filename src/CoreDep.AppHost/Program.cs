@@ -1,5 +1,5 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-var app = builder.AddProject<Projects.CoreDep>("app");
+var app = builder.AddDotnetProject("app2", "../CoreDep/CoreDep.csproj");
 
-builder.Build().Run();
+await builder.Build().RunAsync().ConfigureAwait(false);
